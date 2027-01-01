@@ -106,12 +106,11 @@
 
   <style>
     :root {
-      --bg-void: #05070b;
-      --glass-bg: rgba(10, 14, 22, 0.76);
-      --glass-bg-strong: rgba(8, 11, 18, 0.88);
+      --bg-void: #070a10;
+      --panel-bg: #0c111b;
+      --panel-header: #090d16;
       --border-subtle: rgba(0, 245, 255, 0.22);
       --border-gold: rgba(255, 233, 163, 0.35);
-      --border-crimson: rgba(255, 154, 168, 0.38);
 
       --cyan: #00f5ff;
       --aqua: #00ffbe;
@@ -135,53 +134,20 @@
       padding: 0;
       height: 100%;
       background-color: var(--bg-void);
+      /* Статичная лёгкая сетка и подсветка без WebGL/OpenGL */
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(0, 245, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(255, 154, 168, 0.06), transparent 42%),
+        linear-gradient(rgba(0, 245, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       color: var(--text-main);
       font-family: var(--font-body);
       overflow: hidden;
     }
 
-    /* Фоновый слой: Клубок + сакральная геометрия + HUD scan-lines */
-    .bg-klubok {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      z-index: 0;
-      opacity: 0.32;
-      pointer-events: none;
-      filter: saturate(1.15) contrast(1.08);
-    }
-
-    .bg-geometry {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(0, 245, 255, 0.08), transparent 45%),
-        radial-gradient(circle at 82% 80%, rgba(255, 154, 168, 0.07), transparent 48%),
-        radial-gradient(circle at 50% 50%, transparent 40%, rgba(5, 7, 11, 0.82) 100%);
-    }
-
-    .bg-scanlines {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-    }
-
     /* Основной каркас терминала */
     .terminal-shell {
-      position: relative;
-      z-index: 5;
       display: grid;
       grid-template-columns: 360px 1fr;
       gap: 14px;
@@ -197,15 +163,11 @@
       min-height: 0;
     }
 
-    .glass-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+    .panel {
+      background: var(--panel-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.6),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
 
     .top-button {
@@ -221,17 +183,16 @@
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--gold);
-      background: linear-gradient(135deg, rgba(16, 22, 34, 0.9), rgba(10, 14, 22, 0.78));
+      background: linear-gradient(135deg, #131a29, #0c111b);
       border: 1px solid var(--border-gold);
-      box-shadow: 0 0 16px rgba(255, 233, 163, 0.12);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+      box-shadow: 0 0 14px rgba(255, 233, 163, 0.1);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
 
     .top-button:hover {
       color: #ffffff;
       border-color: var(--cyan);
-      box-shadow: 0 0 22px rgba(0, 245, 255, 0.3);
-      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.28);
     }
 
     /* Проводник файлов */
@@ -250,7 +211,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(0, 245, 255, 0.03);
+      background: var(--panel-header);
     }
 
     .explorer-title {
@@ -270,13 +231,7 @@
       height: 8px;
       border-radius: 50%;
       background: var(--aqua);
-      box-shadow: 0 0 10px var(--aqua);
-      animation: pulseGlow 2.4s infinite ease-in-out;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.55; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
+      box-shadow: 0 0 8px var(--aqua);
     }
 
     .explorer-sub {
@@ -443,7 +398,7 @@
     .doc-header {
       padding: 12px 18px;
       border-bottom: 1px solid rgba(0, 245, 255, 0.18);
-      background: var(--glass-bg-strong);
+      background: var(--panel-header);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -492,12 +447,11 @@
       background: rgba(0, 245, 255, 0.07);
       border: 1px solid rgba(0, 245, 255, 0.28);
       text-decoration: none;
-      transition: background 0.18s ease, box-shadow 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
     .hud-chip:hover {
       background: rgba(0, 245, 255, 0.16);
-      box-shadow: 0 0 12px rgba(0, 245, 255, 0.28);
       color: #ffffff;
     }
 
@@ -550,11 +504,6 @@
 </head>
 <body>
 
-  <!-- Фоновый Клубок и HUD-слои -->
-  <iframe class="bg-klubok" src="https://korolevachiana.github.io/FiveText/klubok.html" title="Фоновая анимация Клубок" aria-hidden="true" tabindex="-1"></iframe>
-  <div class="bg-geometry" aria-hidden="true"></div>
-  <div class="bg-scanlines" aria-hidden="true"></div>
-
   <div class="terminal-shell">
     <aside class="sidebar" aria-label="Навигация и архив документов">
       <nav>
@@ -563,7 +512,7 @@
         </a>
       </nav>
 
-      <section class="file-explorer glass-panel" id="fileExplorer" aria-label="Архив документов">
+      <section class="file-explorer panel" id="fileExplorer" aria-label="Архив документов">
         <div class="explorer-header">
           <h2 class="explorer-title">
             <span class="status-dot" aria-hidden="true"></span>
@@ -589,7 +538,7 @@
       </section>
     </aside>
 
-    <main class="viewport glass-panel">
+    <main class="viewport panel">
       <header class="doc-header">
         <div class="doc-title-wrap">
           <span class="doc-kicker">ДОСЬЕ // ДЕЛО №А52-4405/2025 // ДОКАЗАТЕЛЬНАЯ БАЗА</span>
