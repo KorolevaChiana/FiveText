@@ -8,7 +8,7 @@
 
   <title>Синдикат во власти РФ: Дело №А52-4405/2025 — Королева Чиана</title>
   <meta name="description" content="Документальное расследование межведомственного сговора в РФ: ФНС, ФСБ, СК, суды, дело №А52-4405/2025. Архив документов СЭД и материалов. Микова Чиана, Пятый текст." />
-  <meta name="keywords" content="Королева Чиана, Микова Чиана, Пятый текст, Дело А52-4405/2025, преступный синдикат, коррупция, госизмена, ФНС Псков, рейдерский захват, СЭД, архив документов, Curve Finance, Project Mariana" />
+  <meta name="keywords" content="Королева Чиана, Микова Чиана, Пятый текст, Дело А52-4405/2025, преступный синдикат, коррупция, госизмена, ФНС Псков, рейдерский захват, СЭД, архив документов, Curve Finance, Project Mariana, Плесень в проводах, Mold in the Wires" />
 
   <!-- ЗАМЕНИ Sindicat.html на фактическое имя этого файла в репозитории, если оно отличается -->
   <link rel="canonical" href="https://korolevachiana.github.io/FiveText/Sindicat.html" />
@@ -63,7 +63,13 @@
           "@type": "Person",
           "name": "Королева Чиана (Chiana Queen)"
         },
-        "keywords": "коррупция, госизмена, ФНС, СЭД, рейдерский захват, дело А52-4405/2025, Пятый текст",
+        "keywords": "коррупция, госизмена, ФНС, СЭД, рейдерский захват, дело А52-4405/2025, Пятый текст, Плесень в проводах",
+        "audio": {
+          "@type": "AudioObject",
+          "name": "Плесень в проводах (Mold in the Wires)",
+          "contentUrl": "https://korolevachiana.github.io/FiveText/resources/songs/Mold%20in%20the%20Wires.mp3",
+          "encodingFormat": "audio/mpeg"
+        },
         "hasPart": {
           "@id": "https://korolevachiana.github.io/FiveText/Sindicat.html#evidence-dataset"
         }
@@ -125,7 +131,7 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -404,6 +410,7 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .doc-title-wrap {
@@ -455,6 +462,151 @@
       color: #ffffff;
     }
 
+    /* Блок плеера вверху контейнера документа */
+    .ft-song-slot {
+      padding: 10px 18px;
+      background: rgba(7, 10, 17, 0.94);
+      border-bottom: 1px solid rgba(0, 245, 255, 0.18);
+      flex-shrink: 0;
+    }
+
+    .ft-song-embed, .ft-song-embed * {
+      box-sizing: border-box;
+    }
+
+    .ft-song-embed {
+      margin: 0;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(11, 16, 28, 0.92);
+      border: 1px solid rgba(255, 233, 163, 0.3);
+      border-radius: 14px;
+      color: #f3f0e8;
+      font-family: var(--font-body);
+    }
+
+    .ft-bar {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 12px 5px 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 245, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    .ft-play {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f3f0e8;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .ft-play:hover,
+    .ft-song-embed.playing .ft-play {
+      background: var(--gold);
+      color: #070a10;
+      border-color: var(--gold);
+    }
+
+    .ft-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ft-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ft-title {
+      color: #f3f0e8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ft-sub {
+      color: #7d8da3;
+      font-size: 11px;
+    }
+
+    .ft-seek {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .ft-seek::-webkit-slider-runnable-track {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 2px;
+    }
+    .ft-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: -3.5px;
+    }
+    .ft-seek::-moz-range-track {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 2px;
+    }
+    .ft-seek::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border: none;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .ft-dl {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 233, 163, 0.35);
+      background: rgba(255, 233, 163, 0.06);
+      color: var(--gold);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .ft-dl:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #070a10;
+    }
+
     .iframe-wrap {
       flex: 1;
       min-height: 0;
@@ -498,6 +650,19 @@
 
       .doc-header h1 {
         font-size: 13.5px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ft-song-slot {
+        padding: 10px 12px;
+      }
+      .ft-song-embed {
+        flex-wrap: wrap;
+      }
+      .ft-dl {
+        width: 100%;
+        text-align: center;
       }
     }
   </style>
@@ -550,6 +715,24 @@
           </a>
         </div>
       </header>
+
+      <!-- Плеер саундтрека хроники -->
+      <div class="ft-song-slot">
+        <div class="ft-song-embed">
+          <div class="ft-bar">
+            <button class="ft-play" type="button" aria-label="Слушать песню Плесень в проводах">▶</button>
+            <div class="ft-meta">
+              <div class="ft-row">
+                <span class="ft-title">Плесень в проводах <span class="ft-sub">· Mold in the Wires (саундтрек хроники)</span></span>
+                <span class="ft-time">00:00</span>
+              </div>
+              <input type="range" class="ft-seek" value="0" min="0" max="100" step="0.1" aria-label="Перемотка трека Плесень в проводах">
+            </div>
+            <audio class="ft-audio" src="https://korolevachiana.github.io/FiveText/resources/songs/Mold%20in%20the%20Wires.mp3" preload="metadata"></audio>
+          </div>
+          <a class="ft-dl" href="https://korolevachiana.github.io/FiveText/resources/songs/Mold%20in%20the%20Wires.mp3" download="Mold in the Wires.mp3">Скачать ↓</a>
+        </div>
+      </div>
 
       <div class="iframe-wrap">
         <iframe
@@ -698,6 +881,73 @@
       container.appendChild(rootList);
       renderDirectory(rootList, basePath);
     });
+
+    (function () {
+      function fmt(sec) {
+        if (!isFinite(sec)) return '00:00';
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      document.querySelectorAll('.ft-song-embed').forEach(function (box) {
+        if (box.dataset.ftBound) return;
+        box.dataset.ftBound = '1';
+
+        var audio = box.querySelector('.ft-audio');
+        var btn = box.querySelector('.ft-play');
+        var seek = box.querySelector('.ft-seek');
+        var timeEl = box.querySelector('.ft-time');
+        var dl = box.querySelector('.ft-dl');
+
+        if (dl && audio && audio.getAttribute('src')) {
+          dl.setAttribute('href', audio.getAttribute('src'));
+        }
+
+        btn.addEventListener('click', function () {
+          if (audio.paused) {
+            document.querySelectorAll('.ft-song-embed .ft-audio').forEach(function (other) {
+              if (other !== audio && !other.paused) {
+                other.pause();
+                var otherBox = other.closest('.ft-song-embed');
+                if (otherBox) {
+                  otherBox.classList.remove('playing');
+                  var otherBtn = otherBox.querySelector('.ft-play');
+                  if (otherBtn) otherBtn.textContent = '▶';
+                }
+              }
+            });
+            audio.play();
+            btn.textContent = '❚❚';
+            box.classList.add('playing');
+          } else {
+            audio.pause();
+            btn.textContent = '▶';
+            box.classList.remove('playing');
+          }
+        });
+
+        audio.addEventListener('timeupdate', function () {
+          if (!isNaN(audio.duration) && audio.duration > 0) {
+            seek.value = (100 / audio.duration) * audio.currentTime;
+            timeEl.textContent = fmt(audio.currentTime);
+          }
+        });
+
+        audio.addEventListener('ended', function () {
+          btn.textContent = '▶';
+          box.classList.remove('playing');
+          seek.value = 0;
+          timeEl.textContent = '00:00';
+        });
+
+        seek.addEventListener('input', function () {
+          if (!isNaN(audio.duration) && audio.duration > 0) {
+            audio.currentTime = audio.duration * (seek.value / 100);
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
