@@ -8,7 +8,7 @@
 
   <title>Хроники Пятого Текста — Дело №А52-4405/2025 и Архив Сводок | Королева Чиана</title>
   <meta name="description" content="Хроники Пятого Текста Королевы Чианы: дело А52-4405/2025, фискальный самострел УФНС, паралич СЭД, 17 эпизодов перетаскивания, «Число из кратера» (0,000027%) и сводки." />
-  <meta name="keywords" content="Хроники Пятого Текста, Королева Чиана, Чиана Микова, Дело А52-4405/2025, Арбитражный суд Псковской области, фискальный бумеранг, Девликамов Ринат, банкротство Междумирья, Число из кратера, перетаскивание Королевы, Апокалипсис Карла, Акустический иприт, Позор Адама, СЭДы замолчали, Лубянка, ФСБ М-4417" />
+  <meta name="keywords" content="Хроники Пятого Текста, Королева Чиана, Чиана Микова, Дело А52-4405/2025, Арбитражный суд Псковской области, фискальный бумеранг, Девликамов Ринат, банкротство Междумирья, Число из кратера, перетаскивание Королевы, Апокалипсис Карла, Акустический иприт, Позор Адама, СЭДы замолчали, Лубянка, ФСБ М-4417, Обращаться бережно, Handle With Care, The Number From The Crater, Триста трусов, Three Hundred Cowards" />
 
   <link rel="canonical" href="https://korolevachiana.github.io/FiveText/resources/chronicalE.html" />
 
@@ -60,7 +60,27 @@
       "@type": "Person",
       "name": "Королева Чиана (Chiana Queen)"
     },
-    "keywords": "Хроники Пятого Текста, Королева Чиана, Дело А52-4405/2025, Число из кратера, Апокалипсис Карла, СЭДы замолчали"
+    "keywords": "Хроники Пятого Текста, Королева Чиана, Дело А52-4405/2025, Число из кратера, Апокалипсис Карла, СЭДы замолчали, Обращаться бережно, Триста трусов",
+    "audio": [
+      {
+        "@type": "AudioObject",
+        "name": "Триста трусов (Three Hundred Cowards)",
+        "contentUrl": "https://korolevachiana.github.io/FiveText/resources/songs/Three%20Hundred%20Cowards.mp3",
+        "encodingFormat": "audio/mpeg"
+      },
+      {
+        "@type": "AudioObject",
+        "name": "Обращаться бережно (Handle With Care)",
+        "contentUrl": "https://korolevachiana.github.io/FiveText/resources/songs/Handle%20With%20Care.mp3",
+        "encodingFormat": "audio/mpeg"
+      },
+      {
+        "@type": "AudioObject",
+        "name": "Число из кратера (The Number From The Crater)",
+        "contentUrl": "https://korolevachiana.github.io/FiveText/resources/songs/The%20Number%20From%20The%20Crater.mp3",
+        "encodingFormat": "audio/mpeg"
+      }
+    ]
   }
   </script>
 
@@ -331,6 +351,147 @@
       color: var(--ink-black);
     }
 
+    /* Встроенные плееры песен хроник */
+    .ft-song-embed, .ft-song-embed * {
+      box-sizing: border-box;
+    }
+
+    .ft-song-embed {
+      margin: 0 0 22px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--ink-black);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: #f2f3f5;
+      font-family: var(--font-body);
+    }
+
+    .ft-bar {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 12px 5px 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+
+    .ft-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f2f3f5;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .ft-play:hover,
+    .ft-song-embed.playing .ft-play {
+      background: #dfc07b;
+      color: var(--ink-black);
+      border-color: #dfc07b;
+    }
+
+    .ft-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ft-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #aeb6c2;
+    }
+
+    .ft-title {
+      color: #f2f3f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ft-sub {
+      color: #8c95a3;
+      font-size: 11px;
+    }
+
+    .ft-seek {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+    .ft-seek::-webkit-slider-runnable-track {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+    }
+    .ft-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #dfc07b;
+      margin-top: -3.5px;
+    }
+    .ft-seek::-moz-range-track {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+    }
+    .ft-seek::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border: none;
+      border-radius: 50%;
+      background: #dfc07b;
+    }
+
+    .chronicle-card a.ft-dl {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 192, 123, 0.5);
+      background: rgba(223, 192, 123, 0.08);
+      color: #dfc07b;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .chronicle-card a.ft-dl:hover {
+      background: #dfc07b;
+      border-color: #dfc07b;
+      color: var(--ink-black);
+      text-decoration: none;
+    }
+
     /* Разделители, акценты, цитаты */
     .entry-divider {
       border: 0;
@@ -596,6 +757,15 @@
       .prayer-box {
         padding: 18px 14px;
       }
+
+      .ft-song-embed {
+        flex-wrap: wrap;
+      }
+
+      .chronicle-card a.ft-dl {
+        width: 100%;
+        text-align: center;
+      }
     }
 
     /* Чистый режим печати / сохранения в PDF */
@@ -610,7 +780,8 @@
       }
 
       #google_translate_element,
-      #crichton-mini-player {
+      #crichton-mini-player,
+      .ft-song-embed {
         display: none !important;
       }
 
@@ -784,6 +955,22 @@
       <div class="card-header">
         <h2>Триста обосранных спартанцев</h2>
         <p class="card-subtitle">Или последняя битва за честь</p>
+      </div>
+
+      <!-- Плеер: Триста трусов -->
+      <div class="ft-song-embed">
+        <div class="ft-bar">
+          <button class="ft-play" type="button" aria-label="Слушать песню Триста трусов">▶</button>
+          <div class="ft-meta">
+            <div class="ft-row">
+              <span class="ft-title">Триста трусов <span class="ft-sub">· Three Hundred Cowards</span></span>
+              <span class="ft-time">00:00</span>
+            </div>
+            <input type="range" class="ft-seek" value="0" min="0" max="100" step="0.1" aria-label="Перемотка трека Триста трусов" />
+          </div>
+          <audio class="ft-audio" src="https://korolevachiana.github.io/FiveText/resources/songs/Three%20Hundred%20Cowards.mp3" preload="metadata"></audio>
+        </div>
+        <a class="ft-dl" href="https://korolevachiana.github.io/FiveText/resources/songs/Three%20Hundred%20Cowards.mp3" download="Three Hundred Cowards.mp3">Скачать ↓</a>
       </div>
 
       <p>Легенда гласит, что однажды триста спартанцев вышли на войну против Королевы.</p>
@@ -1436,6 +1623,22 @@ P.S. Надо бы ему вазелин по почте отправить
         <p class="card-subtitle">Это история не женщины, а объекта повышенного тягового интереса. Объект зовут Королева. Остальные — тащат.</p>
       </div>
 
+      <!-- Плеер: Обращаться бережно -->
+      <div class="ft-song-embed">
+        <div class="ft-bar">
+          <button class="ft-play" type="button" aria-label="Слушать песню Обращаться бережно">▶</button>
+          <div class="ft-meta">
+            <div class="ft-row">
+              <span class="ft-title">Обращаться бережно <span class="ft-sub">· Handle With Care</span></span>
+              <span class="ft-time">00:00</span>
+            </div>
+            <input type="range" class="ft-seek" value="0" min="0" max="100" step="0.1" aria-label="Перемотка трека Обращаться бережно" />
+          </div>
+          <audio class="ft-audio" src="https://korolevachiana.github.io/FiveText/resources/songs/Handle%20With%20Care.mp3" preload="metadata"></audio>
+        </div>
+        <a class="ft-dl" href="https://korolevachiana.github.io/FiveText/resources/songs/Handle%20With%20Care.mp3" download="Handle With Care.mp3">Скачать ↓</a>
+      </div>
+
       <h3>1. Клиника косметологии. «Опоздала на похищение»</h3>
       <p>Королева рамсит с братанами → ходит себе в клинику: капельницы, косметология, красота.<br>
       Братаны присылают в клинику каких-то отморозков, чтобы её аккуратно упаковать и утащить.<br>
@@ -1629,6 +1832,22 @@ P.S. Надо бы ему вазелин по почте отправить
         <h2>«Число из кратера»</h2>
       </div>
 
+      <!-- Плеер: Число из кратера -->
+      <div class="ft-song-embed">
+        <div class="ft-bar">
+          <button class="ft-play" type="button" aria-label="Слушать песню Число из кратера">▶</button>
+          <div class="ft-meta">
+            <div class="ft-row">
+              <span class="ft-title">Число из кратера <span class="ft-sub">· The Number From The Crater</span></span>
+              <span class="ft-time">00:00</span>
+            </div>
+            <input type="range" class="ft-seek" value="0" min="0" max="100" step="0.1" aria-label="Перемотка трека Число из кратера" />
+          </div>
+          <audio class="ft-audio" src="https://korolevachiana.github.io/FiveText/resources/songs/The%20Number%20From%20The%20Crater.mp3" preload="metadata"></audio>
+        </div>
+        <a class="ft-dl" href="https://korolevachiana.github.io/FiveText/resources/songs/The%20Number%20From%20The%20Crater.mp3" download="The Number From The Crater.mp3">Скачать ↓</a>
+      </div>
+
       <p>— Представьте себе маленькую ведьму-скакалку, <br>
       которая решила перебежать кратер вулкана, <br>
       прыгая по камням, — пока камни ещё в полёте, <br>
@@ -1771,14 +1990,36 @@ P.S. Надо бы ему вазелин по почте отправить
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-  <!-- Скрипт плеера Крайтона -->
+  <!-- Скрипт всех аудиоплееров на странице (Крайтон + песни хроник) -->
   <script>
     var cpAud = document.getElementById('cp-audio');
     var cpBtn = document.getElementById('cp-play-btn');
     var cpBar = document.getElementById('cp-seek-bar');
 
+    function stopAllAudioExcept(activeAudio) {
+      if (cpAud && cpAud !== activeAudio && !cpAud.paused) {
+        cpAud.pause();
+        if (cpBtn) {
+          cpBtn.textContent = '▶';
+          cpBtn.style.fontSize = '16px';
+        }
+      }
+      document.querySelectorAll('.ft-song-embed .ft-audio').forEach(function (other) {
+        if (other !== activeAudio && !other.paused) {
+          other.pause();
+          var otherBox = other.closest('.ft-song-embed');
+          if (otherBox) {
+            otherBox.classList.remove('playing');
+            var otherBtn = otherBox.querySelector('.ft-play');
+            if (otherBtn) otherBtn.textContent = '▶';
+          }
+        }
+      });
+    }
+
     function cpTogglePlay() {
       if (cpAud.paused) {
+        stopAllAudioExcept(cpAud);
         cpAud.play();
         cpBtn.textContent = '❚❚';
         cpBtn.style.fontSize = '12px';
@@ -1800,6 +2041,63 @@ P.S. Надо бы ему вазелин по почте отправить
         cpAud.currentTime = cpAud.duration * (cpBar.value / 100);
       }
     }
+
+    (function () {
+      function fmt(sec) {
+        if (!isFinite(sec)) return '00:00';
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      document.querySelectorAll('.ft-song-embed').forEach(function (box) {
+        if (box.dataset.ftBound) return;
+        box.dataset.ftBound = '1';
+
+        var audio = box.querySelector('.ft-audio');
+        var btn = box.querySelector('.ft-play');
+        var seek = box.querySelector('.ft-seek');
+        var timeEl = box.querySelector('.ft-time');
+        var dl = box.querySelector('.ft-dl');
+
+        if (dl && audio && audio.getAttribute('src')) {
+          dl.setAttribute('href', audio.getAttribute('src'));
+        }
+
+        btn.addEventListener('click', function () {
+          if (audio.paused) {
+            stopAllAudioExcept(audio);
+            audio.play();
+            btn.textContent = '❚❚';
+            box.classList.add('playing');
+          } else {
+            audio.pause();
+            btn.textContent = '▶';
+            box.classList.remove('playing');
+          }
+        });
+
+        audio.addEventListener('timeupdate', function () {
+          if (!isNaN(audio.duration) && audio.duration > 0) {
+            seek.value = (100 / audio.duration) * audio.currentTime;
+            timeEl.textContent = fmt(audio.currentTime);
+          }
+        });
+
+        audio.addEventListener('ended', function () {
+          btn.textContent = '▶';
+          box.classList.remove('playing');
+          seek.value = 0;
+          timeEl.textContent = '00:00';
+        });
+
+        seek.addEventListener('input', function () {
+          if (!isNaN(audio.duration) && audio.duration > 0) {
+            audio.currentTime = audio.duration * (seek.value / 100);
+          }
+        });
+      });
+    })();
   </script>
 
 </body>
